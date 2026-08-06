@@ -3,10 +3,15 @@ name: Validate Wealth Command PWA
 on:
   push:
     branches:
+      - main
       - agent/wealth-command-mobile-pwa
+      - agent/fix-vercel-root-build
   pull_request:
     paths:
       - 'budget-pwa/**'
+      - 'package.json'
+      - 'root-build.mjs'
+      - 'vercel.json'
       - '.github/workflows/validate-wealth-command.yml'
 
 permissions:
@@ -15,9 +20,6 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: budget-pwa
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -25,5 +27,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate scripts and production build
+      - name: Validate nested app
         run: npm run check
+      - name: Validate root Vercel build
+        run: npm run build
