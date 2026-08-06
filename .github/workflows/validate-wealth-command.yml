@@ -1,0 +1,29 @@
+name: Validate Wealth Command PWA
+
+on:
+  push:
+    branches:
+      - agent/wealth-command-mobile-pwa
+  pull_request:
+    paths:
+      - 'budget-pwa/**'
+      - '.github/workflows/validate-wealth-command.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: budget-pwa
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate scripts and production build
+        run: npm run check
