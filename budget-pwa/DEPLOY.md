@@ -1,36 +1,35 @@
-# Deploy Budget PWA — ~10 minutes
+# Wealth Command — install on iPhone
 
-## Step 1 — Upload to GitHub
-1. Go to github.com → click **+** → **New repository**
-2. Name it `budget-app`, keep it **Public**, click **Create repository**
-3. Click **uploading an existing file**
-4. Drag in ALL the files from this zip (keeping the folder structure)
-5. Click **Commit changes**
+## Open the app
 
-## Step 2 — Deploy on Vercel
-1. Go to vercel.com → **Sign up with GitHub**
-2. Click **Add New Project** → select your `budget-app` repo
-3. Vercel auto-detects Vite — just click **Deploy**
-4. In ~1 minute you get a URL like `budget-app.vercel.app`
+The production address is configured through the connected Vercel project for this repository.
 
-## Step 3 — Install on your phone
-**iPhone (Safari):**
-1. Open your Vercel URL in Safari
-2. Tap the **Share** button (box with arrow)
-3. Tap **Add to Home Screen**
-4. Tap **Add** — done ✓
+## Install from Safari
 
-**Android (Chrome):**
-1. Open your Vercel URL in Chrome
-2. Tap the **⋮** menu
-3. Tap **Add to Home screen** — done ✓
+1. Open the deployed Wealth Command address in **Safari**.
+2. Tap the **Share** button.
+3. Select **Add to Home Screen**.
+4. Keep the name **Wealth Command**, then tap **Add**.
 
-## Making updates later
-1. Edit `src/App.jsx` on GitHub (pencil icon) or clone locally
-2. Vercel auto-redeploys every time you push — usually under 1 minute
-3. Your phone app updates automatically on next open
+It will open full-screen and cache the app shell for offline loading.
 
-## Data
-- Data saves to your phone's browser storage (localStorage)
-- It persists unless you clear browser data
-- Works fully offline once installed
+## Data boundary
+
+The current app stores edits in the browser on that device. It includes a JSON backup and restore function under **More → Data & backup**. Demo banking records are illustrative and do not connect to a live financial institution.
+
+A real Open Banking connection requires a protected backend, server-side provider credentials, regulated consent flow, encrypted persistent storage and provider onboarding. Never enter banking passwords into this client app.
+
+## Deploy
+
+From the `budget-pwa` project directory:
+
+```bash
+npm run check
+```
+
+Vercel should use:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Every merge to the production branch triggers a new deployment in the connected Vercel project.
