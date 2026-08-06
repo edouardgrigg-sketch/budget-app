@@ -1,5 +1,5 @@
 const CACHE = 'wealth-command-v4';
-const SHELL = ['/', '/index.html', '/src/styles.css', '/src/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const SHELL = ['/', '/index.html', '/src/base.css', '/src/components.css', '/src/views.css', '/src/responsive.css', '/src/core.js', '/src/widgets.js', '/src/pages-overview.js', '/src/pages-planning.js', '/src/runtime.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
