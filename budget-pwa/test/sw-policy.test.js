@@ -59,7 +59,7 @@ test('no-store, JSON, CSV and failed responses cannot be cached', () => {
 
 test('service worker uses an allowlist and has no runtime cache put', () => {
   const fetchHandler = workerSource.slice(workerSource.indexOf("self.addEventListener('fetch'"));
-  assert.match(workerSource, /wealth-command-shell-v5/);
+  assert.match(workerSource, /wealth-command-shell-v6/);
   assert.match(workerSource, /wealth-command-v4/);
   assert.match(workerSource, /SHELL_PATHS\.has/);
   assert.match(workerSource, /src\/data-boundary\.js/);

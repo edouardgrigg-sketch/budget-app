@@ -1,6 +1,6 @@
 importScripts('/sw-policy.js');
 
-const CACHE = 'wealth-command-shell-v5';
+const CACHE = 'wealth-command-shell-v6';
 const LEGACY_CACHES = new Set(['wealth-command-v4']);
 const SHELL = Object.freeze([
   '/',
