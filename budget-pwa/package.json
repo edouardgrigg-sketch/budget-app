@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",
-    "check": "for f in src/*.js; do node --check \"$f\" || exit 1; done && node build.mjs",
+    "check": "for f in src/*.js public/*.js; do node --check \"$f\" || exit 1; done && node --test test/*.test.js && node build.mjs",
     "build": "node build.mjs"
   },
   "engines": {

@@ -27,6 +27,8 @@ for (const file of [
   'index.html',
   'manifest.webmanifest',
   'sw.js',
+  'sw-policy.js',
+  'src/data-boundary.js',
   'src/core.js',
   'src/runtime.js',
 ]) {
