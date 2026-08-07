@@ -143,7 +143,11 @@ test('production templates keep untrusted descriptions in escaped text context',
   const overview = readFileSync(new URL('../src/pages-overview.js', import.meta.url), 'utf8');
   const runtime = readFileSync(new URL('../src/runtime.js', import.meta.url), 'utf8');
   const planning = readFileSync(new URL('../src/pages-planning.js', import.meta.url), 'utf8');
+  const views = readFileSync(new URL('../src/views.css', import.meta.url), 'utf8');
   assert.match(overview, /\$\{esc\(t\.desc\)\}/);
+  assert.match(overview, /class="tx-detail-heading"/);
+  assert.match(views, /\.modal \.tx-detail-heading\{display:none\}/);
+  assert.match(views, /@media\(max-width:899px\).*min-height:48px;font-size:16px/);
   assert.match(runtime, /boundary\.manualTransaction/);
   assert.match(runtime, /file\.size>boundary\.MAX_BACKUP_BYTES/);
   assert.ok(runtime.indexOf('file.size>boundary.MAX_BACKUP_BYTES') < runtime.indexOf('await file.text()'));
